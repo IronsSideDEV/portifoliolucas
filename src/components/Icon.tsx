@@ -1,0 +1,2 @@
+const d:Record<string,string>={inicio:"M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",projetos:"M3 6h7l2 3h9v11H3Z",tecnologias:"M12 3l9 5-9 5-9-5ZM3 13l9 5 9-5",sobre:"M12 12a4 4 0 100-8 4 4 0 000 8ZM4 21c1-5 15-5 16 0",experimentos:"M9 3h6M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M7 15h10",contato:"M3 5h18v14H3ZM3 6l9 7 9-7"};
+export default ({n}:{n:string})=><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d[n]}/></svg>;
