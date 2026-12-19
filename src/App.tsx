@@ -8,6 +8,7 @@ import Keys from "./components/Keys";
 import Notebook from "./components/Notebook";
 import Home from "./components/Home";
 import Icon from "./components/Icon";
+import LiquidPortrait from "./components/LiquidPortrait";
 const ProjectsHolo=lazy(()=>import("./components/ProjectsHolo"));
 
 const S=({id,title,children}:{id:string;title:string;children:ReactNode})=>
@@ -49,8 +50,8 @@ export default function App(){
   {links("dock")}
   <main>
    <Home open={setOpen} launch={setHolo}/>
+   <S id="sobre" title="Sobre mim"><div className="glass about"><LiquidPortrait src="/img/lucas.webp" srcBw="/img/lucas-pb.webp" alt="Retrato do Lucas em preto e branco. Ao passar o cursor ou arrastar o dedo sobre a foto, a versão colorida aparece em uma lente líquida."/><div className="about-t"><h3>Prazer, eu sou o Lucas.</h3><p>Tenho interesse por desenvolvimento, tecnologia, sistemas e experiências digitais. Trabalho principalmente com React e JavaScript, e também com aplicações desktop, banco de dados e automações.</p></div></div></S>
    <S id="tecnologias" title="Tecnologias"><Keys/></S>
-   <S id="sobre" title="Sobre mim"><div className="glass"><h3>Prazer, eu sou o Lucas.</h3><p>Tenho interesse por desenvolvimento, tecnologia, sistemas e experiências digitais. Trabalho principalmente com React e JavaScript, e também com aplicações desktop, banco de dados e automações.</p></div></S>
    <S id="experimentos" title="Experimentos"><div className="glass exp"><img src="/img/bot.webp" alt="Painel do bot de WhatsApp" loading="lazy"/><div><h3>Bot de WhatsApp</h3><p>Painel para conectar o WhatsApp, escolher o grupo de destino, cadastrar produtos e controlar o envio automático, com área de atendimento.</p></div></div></S>
    <S id="contato" title="Contato"><div className="glass cta"><h3>Tem uma ideia? Vamos transformar em realidade.</h3><div className="chips">{cs.map(([n,u])=>u?<a className="btn" key={n} href={u} target="_blank" rel="noopener">{n}</a>:<span key={n}>{n}: em breve</span>)}</div></div></S>
   </main>

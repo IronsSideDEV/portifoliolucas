@@ -1,0 +1,10 @@
+COMO APLICAR (cole por cima da RAIZ do projeto "portifolio-lucas", aceitando substituir):
+
+  public/img/lucas.webp                  NOVO  - foto COLORIDA (aparece dentro da lente)
+  public/img/lucas-pb.webp               NOVO  - foto PRETO E BRANCO (estado inicial)
+  src/components/LiquidPortrait.tsx      NOVO  - o efeito de lente liquida (Three.js/shader)
+  src/App.tsx                            ALTERADO - secao "Sobre mim" agora usa a foto
+  src/styles.css                         ALTERADO - estilos da foto (mobile-first) no final do arquivo
+
+Depois, no PowerShell, dentro da pasta do projeto (um comando por vez):
+  npm run dev
