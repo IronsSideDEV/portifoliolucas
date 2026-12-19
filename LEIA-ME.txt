@@ -1,10 +1,10 @@
-COMO APLICAR (cole por cima da RAIZ do projeto "portifolio-lucas", aceitando substituir):
+COMO APLICAR
+Extraia este ZIP na RAIZ do projeto "portifolio-lucas" e aceite substituir os arquivos.
+As pastas ja estao na estrutura certa (src, public, e os arquivos index.html e vercel.json na raiz).
 
-  public/img/lucas.webp                  NOVO  - foto COLORIDA (aparece dentro da lente)
-  public/img/lucas-pb.webp               NOVO  - foto PRETO E BRANCO (estado inicial)
-  src/components/LiquidPortrait.tsx      NOVO  - o efeito de lente liquida (Three.js/shader)
-  src/App.tsx                            ALTERADO - secao "Sobre mim" agora usa a foto
-  src/styles.css                         ALTERADO - estilos da foto (mobile-first) no final do arquivo
+DEPOIS (opcional, so pra limpar o repositorio): apague estes arquivos antigos, que nao sao mais usados
+  public/img/bg.jpg
+  public/img/f-atom.png  f-bun.png  f-js.png  f-py.png  f-react.png  f-supa.png  f-term.png  f-ts.png
+  public/img/ref-logo.png  ref-mail.jpg  ref-p4.png  ref-atom.png  ref-js.png  ref-py.png  ref-react.png  ref-supa.png  ref-term.png  ref-ts.png
 
-Depois, no PowerShell, dentro da pasta do projeto (um comando por vez):
-  npm run dev
+TESTAR: npm run dev      PUBLICAR: git add .  /  git commit -m "otimizacao + efeito cursores"  /  git push

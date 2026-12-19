@@ -25,11 +25,11 @@ export default function Home({open,launch}:{open:(p:Project)=>void;launch:(o:{x:
  const found=q?projects.filter(p=>(p.name+p.category+p.tech.join()).toLowerCase().includes(q.toLowerCase())):[];
  const ext:[string,string,string][]=[["GitHub","GH",contacts.github],["LinkedIn","in",contacts.linkedin],["WhatsApp","✆",contacts.whatsapp&&"https://wa.me/"+contacts.whatsapp],["E-mail","✉",contacts.email&&"mailto:"+contacts.email]];
  return <section id="inicio" className={"home"+(light?" light":"")}><div className="st">
-  <img className="scenebg" src="/img/bg.jpg" alt=""/>
+  <img className="scenebg" src="/img/bg.webp" alt=""/>
   <Hero3D/>
   <Storm/>
   <Fx/>
-  <nav className="g sb" style={at(40,25,176,460)}><img src="/img/ref-logo.png" alt="Lucas"/>{side.map(([id,l],i)=><button key={id} className={i?"":"on"} style={at(10,113+i*46,154,42)} onClick={()=>go(id)}><Icon n={id}/>{l}</button>)}
+  <nav className="g sb" style={at(40,25,176,460)}><img src="/img/ref-logo.webp" alt="Lucas"/>{side.map(([id,l],i)=><button key={id} className={i?"":"on"} style={at(10,113+i*46,154,42)} onClick={()=>go(id)}><Icon n={id}/>{l}</button>)}
    <div className="theme" style={at(20,405,134,40)}><button aria-label="Mais claro" onClick={()=>setLight(true)}>☼</button><button aria-label="Mais escuro" onClick={()=>setLight(false)}>☾</button></div></nav>
   <div className="g search" style={at(438,22,480,36)}>⌕<input id="q" value={q} onChange={e=>setQ(e.target.value)} placeholder="Buscar projetos, tecnologias..." aria-label="Buscar"/><kbd>⌘ K</kbd>
    {q&&<div className="g drop">{found.length?found.map(p=><button key={p.name} onClick={()=>{setQ("");open(p)}}>{p.name}</button>):<span>Nada encontrado</span>}</div>}</div>
@@ -45,12 +45,12 @@ export default function Home({open,launch}:{open:(p:Project)=>void;launch:(o:{x:
   <div id="retrato" className="hero-photo"><LiquidPortrait src="/img/lucas.webp" srcBw="/img/lucas-pb.webp" alt="Retrato do Lucas em preto e branco. Ao arrastar o dedo ou passar o cursor sobre a foto, a versão colorida aparece em uma lente líquida."/></div>
   <div id="projetos" className="g panel hlaunch" style={at(270,408,1154,231)}><h2>Projetos</h2><small>Conheça alguns dos meus projetos em destaque.</small>
    <svg className="bc" viewBox="0 0 1154 231" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46H230L272 88H470"/><path d="M0 188H300L342 146H480"/><path d="M330 0V52L372 94"/><path d="M1154 52H930L888 94H690"/><path d="M1154 184H850L808 142H670"/><path d="M820 231V190L780 150"/><circle cx="470" cy="88" r="4"/><circle cx="480" cy="146" r="4"/><circle cx="690" cy="94" r="4"/><circle cx="670" cy="142" r="4"/></svg>
-   <button className="holo-cta" onClick={e=>{e.stopPropagation();launch({x:e.clientX||at0().x,y:e.clientY||at0().y})}}><span className="hc-ring" aria-hidden="true"/><span className="hc-t"><b>Inicializar projetos</b><em>Entrar no sistema e carregar meus projetos</em></span><i aria-hidden="true">▸</i></button>
+   <button className="holo-cta" onClick={e=>{e.stopPropagation();launch({x:e.clientX||at0().x,y:e.clientY||at0().y})}}><span className="hc-ring" aria-hidden="true"/><span className="hc-t"><b>Ver projetos</b><em>Entrar no sistema e carregar meus projetos</em></span><i aria-hidden="true">▸</i></button>
   </div>
   <div className="g panel" style={at(270,661,635,141)}><h2>Tecnologias</h2><small>Ferramentas e tecnologias com que trabalho.</small></div>
-  {["react","ts","js","py","term","atom","supa","Bun","+"].map((t,k)=><button className="tk" key={t} title={["React","TypeScript","JavaScript","Python","Scripts","Electron","Supabase","Bun","Ver todas"][k]} style={at([285,354,422,490,562,629,696,763,828][k],723,57,57)} onClick={()=>go("tecnologias")}>{k<7?<img src={`/img/ref-${t}.png`} alt=""/>:t}</button>)}
+  {["react","ts","js","py","term","atom","supa","Bun","+"].map((t,k)=><button className="tk" key={t} title={["React","TypeScript","JavaScript","Python","Scripts","Electron","Supabase","Bun","Ver todas"][k]} style={at([285,354,422,490,562,629,696,763,828][k],723,57,57)} onClick={()=>go("tecnologias")}>{k<7?<img src={`/img/ref-${t}.webp`} alt=""/>:t}</button>)}
   <div className="g panel" style={at(932,662,492,139)}><h2>Vamos trabalhar juntos?</h2><small>Tem uma ideia? Vamos transformar em realidade.</small></div>
-  <img alt="" src="/img/ref-mail.jpg" style={{...at(1276,682,130,110),mixBlendMode:"lighten"}}/>
+  <img alt="" src="/img/ref-mail.webp" style={{...at(1276,682,130,110),mixBlendMode:"lighten"}}/>
   <button className="cta1" style={at(962,751,162,35)} onClick={()=>go("contato")}>➤ Entrar em contato →</button>
   <span className="status" style={at(52,857)}><b>●</b> Online • Disponível para novos projetos</span>
   <div className="g mac" style={at(638,832,324,56)}>{([["inicio","inicio","Início"],["projetos","projetos","Projetos"],["contato","contato","Contato"],["sobre","sobre","Sobre mim"],["experimentos","experimentos","Experimentos"]]).map(([ic,id,l],i)=><button key={id} className={i?"":"on"} title={l} aria-label={l} onClick={()=>go(id)}><Icon n={ic}/></button>)}</div>

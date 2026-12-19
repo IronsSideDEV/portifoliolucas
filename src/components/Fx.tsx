@@ -4,6 +4,6 @@ export default function Fx(){
  const [sel,set]=useState("");
  return <>
   <div className="halo" style={{left:960,top:120}}/><div className="halo h2" style={{left:1420,top:560}}/><div className="halo h3" style={{left:-90,top:440}}/>
-  {icons.map(([id,n,x,y,w,h],i)=><button key={id} className={"fly"+(sel===id?" sel":"")} style={{left:x,top:y,width:w,height:h,"--d":-i*.9+"s","--t":4+i%3+"s","--z":8+i*3} as C} aria-label={n} aria-pressed={sel===id} onClick={()=>set(sel===id?"":id)}><img src={`/img/f-${id}.png`} alt=""/><span>{n}</span></button>)}
+  {icons.map(([id,n,x,y,w,h],i)=><button key={id} className={"fly"+(sel===id?" sel":"")} style={{left:x,top:y,width:w,height:h,"--d":-i*.9+"s","--t":4+i%3+"s","--z":8+i*3} as C} aria-label={n} aria-pressed={sel===id} onClick={()=>set(sel===id?"":id)}><img src={`/img/f-${id}.webp`} alt=""/><span>{n}</span></button>)}
  </>
 }

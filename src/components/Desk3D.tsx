@@ -19,7 +19,7 @@ export default function Desk3D({onHit,onDone,onFail}:{onHit:(k:string)=>void;onD
  const box=useRef<HTMLDivElement>(null),[loading,setLoading]=useState(true);
  useEffect(()=>{
   const el=box.current!;let r:T.WebGLRenderer;try{r=new T.WebGLRenderer({antialias:true})}catch{onFail();return}
-  r.setPixelRatio(Math.min(devicePixelRatio,2));r.toneMapping=T.ACESFilmicToneMapping;el.appendChild(r.domElement);
+  r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.toneMapping=T.ACESFilmicToneMapping;el.appendChild(r.domElement);
   const scene=new T.Scene();scene.background=new T.Color("#05030f");const cam=new T.PerspectiveCamera(38,1,.1,100),look=new T.Vector3(0,1.1,-1);
   scene.add(new T.HemisphereLight("#b9a8ff","#0a0420",1.1));
   const sun=new T.DirectionalLight("#ffffff",1.3);sun.position.set(-2,8,4);scene.add(sun);

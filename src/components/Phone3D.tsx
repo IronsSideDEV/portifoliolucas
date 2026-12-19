@@ -1,6 +1,7 @@
 import {useEffect,useRef,useState} from "react";
 import * as T from "three";
 import {GLTFLoader} from "three/examples/jsm/loaders/GLTFLoader.js";
+import {MeshoptDecoder} from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import gsap from "gsap";
 gsap.ticker.lagSmoothing(0);
 
@@ -45,7 +46,7 @@ export default function Phone3D({onHit,onDone,onFail}:{onHit:()=>void;onDone:()=
  useEffect(()=>{
   const el=box.current!;let r:T.WebGLRenderer;
   try{r=new T.WebGLRenderer({antialias:true,alpha:true})}catch{onFail();return}
-  r.setPixelRatio(Math.min(devicePixelRatio,2));r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;el.appendChild(r.domElement);
+  r.setPixelRatio(Math.min(devicePixelRatio,1.5));r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;el.appendChild(r.domElement);
   const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.01,20);
   {const bc=document.createElement("canvas");bc.width=256;bc.height=512;const c=bc.getContext("2d")!,g=c.createRadialGradient(128,205,0,128,205,235);g.addColorStop(0,"#27115f");g.addColorStop(1,"#05030f");c.fillStyle=g;c.fillRect(0,0,256,512);const bt=new T.CanvasTexture(bc);bt.colorSpace=T.SRGBColorSpace;scene.background=bt}
   scene.add(new T.HemisphereLight("#e6dcff","#1a0b3d",1.5));
@@ -92,7 +93,7 @@ export default function Phone3D({onHit,onDone,onFail}:{onHit:()=>void;onDone:()=
   const goLive=()=>{live=true;if(clip)Object.assign(clip.style,{position:"fixed",left:"0",top:"0",overflow:"hidden",transformOrigin:"0 0",pointerEvents:"none",zIndex:"1",willChange:"transform"})};
   const restore=()=>{clip?.removeAttribute("style")};
 
-  new GLTFLoader().load("/models/hands-phone.glb",g=>{
+  new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load("/models/hands-phone.glb",g=>{
    if(dead)return;
    hold=g.scene.getObjectByName("Hold")!;const tap=g.scene.getObjectByName("Tap")!;
    if(!hold||!tap){onFail();return}

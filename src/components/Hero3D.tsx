@@ -6,9 +6,10 @@ export default function Hero3D(){
  useEffect(()=>{let stop=()=>{},dead=false;
   (async()=>{
    const T=await import("three");const {Reflector}=await import("three/examples/jsm/objects/Reflector.js");
+   if(document.documentElement.dataset.intro)await new Promise<void>(res=>{const f=()=>res();addEventListener("intro-done",f,{once:true});setTimeout(f,25000)});
    if(dead)return;const cv=ref.current!;
-   const small=matchMedia("(max-width: 800px)").matches,still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-   let r:InstanceType<typeof T.WebGLRenderer>;try{r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch{return}
+   const small=matchMedia("(max-width: 800px)").matches,still=matchMedia("(prefers-reduced-motion: reduce)").matches,lowEnd=small||(navigator.hardwareConcurrency||8)<=4||((navigator as any).deviceMemory||8)<=4;
+   let r:InstanceType<typeof T.WebGLRenderer>;try{r=new T.WebGLRenderer({canvas:cv,antialias:!lowEnd,alpha:true,powerPreference:"high-performance"})}catch{return}
    const D=2000,DESK=-315;
    const scene=new T.Scene(),cam=new T.PerspectiveCamera(2*Math.atan(450/D)*180/Math.PI,16/9,10,9000);cam.position.set(0,0,D);
    scene.fog=new T.Fog("#07051a",2600,5200);
@@ -36,8 +37,8 @@ export default function Hero3D(){
 
    // mesa espelhada
    const deskW=4200,deskD=3200;
-   if(!small){const mir=new Reflector(new T.PlaneGeometry(deskW,deskD),{textureWidth:512,textureHeight:512,color:"#6a4bd0",clipBias:.003});mir.rotation.x=-Math.PI/2;mir.position.set(0,DESK,-deskD/2+400);add(mir)}
-   const top=new T.Mesh(new T.PlaneGeometry(deskW,deskD),new T.MeshBasicMaterial({color:"#05030f",transparent:true,opacity:small?1:.72}));top.rotation.x=-Math.PI/2;top.position.set(0,DESK+.5,-deskD/2+400);add(top);
+   let mir:any=null;if(!small){mir=new Reflector(new T.PlaneGeometry(deskW,deskD),{textureWidth:512,textureHeight:512,color:"#6a4bd0",clipBias:.003});mir.rotation.x=-Math.PI/2;mir.position.set(0,DESK,-deskD/2+400);add(mir)}
+   const top=new T.Mesh(new T.PlaneGeometry(deskW,deskD),new T.MeshBasicMaterial({color:"#05030f",transparent:true,opacity:small?1:.72}));top.rotation.x=-Math.PI/2;top.position.set(0,DESK+.5,-deskD/2+400);add(top);const topMat=top.material as import("three").MeshBasicMaterial;
    const edge=new T.Mesh(new T.PlaneGeometry(deskW,10),new T.MeshBasicMaterial({color:"#9a5cff",transparent:true,opacity:small?.15:.9,blending:T.AdditiveBlending}));edge.position.set(0,DESK+.8,-1300);edge.rotation.x=-Math.PI/2;add(edge);
 
    // ───── ursinho cromado sobre livros ─────
@@ -119,12 +120,15 @@ export default function Hero3D(){
    const quad=()=>{L.updateMatrixWorld(true);cam.updateMatrixWorld(true);const v=new T.Vector3(),out:number[][]=[];for(const[sx,sy]of[[-1,1],[1,1],[1,-1],[-1,-1]]){v.set(sx*125,sy*76,0);scr.localToWorld(v);v.project(cam);out.push([+((v.x*.5+.5)*1600).toFixed(1),+((-v.y*.5+.5)*900).toFixed(1)])}return out};
    (window as any).__heroQuad=quad;
 
-   const size=()=>{const b=cv.getBoundingClientRect();if(!b.width)return;const w=small?Math.round(720*Math.min(devicePixelRatio,1.5)):Math.round(Math.min(b.width*Math.min(devicePixelRatio,1.5),1920)),h=Math.round(w*9/16);r.setPixelRatio(1);r.setSize(w,h,false);cam.updateProjectionMatrix()};
+   let q=1;const size=()=>{const b=cv.getBoundingClientRect();if(!b.width)return;const w=Math.round((small?Math.round(720*Math.min(devicePixelRatio,1.5)):Math.round(Math.min(b.width*Math.min(devicePixelRatio,1.5),1920)))*q),h=Math.round(w*9/16);r.setPixelRatio(1);r.setSize(w,h,false);cam.updateProjectionMatrix()};
    const ro=new ResizeObserver(size);ro.observe(cv);size();
    let seen=true;const io=new IntersectionObserver(([e])=>seen=e.isIntersecting);io.observe(cv);
-   let ready=false;const t0=performance.now();
-   r.setAnimationLoop(now=>{if(!seen||document.documentElement.dataset.holo)return;const t=still?0:(now-t0)/1000;
-    const px=parseFloat(document.documentElement.style.getPropertyValue("--px"))||0;
+   let ready=false,flip=0,lastN=0,avg=16,nf=0,degraded=false;const t0=performance.now();
+   r.setAnimationLoop(now=>{if(!seen||document.documentElement.dataset.holo||document.documentElement.dataset.intro)return;
+    if(lowEnd&&(flip^=1))return;                                  // ~30fps em aparelho fraco
+    if(lastN){avg=avg*.92+(now-lastN)*.08;if(!degraded&&++nf>90&&avg>(lowEnd?45:27)){degraded=true;q=.75;if(mir){mir.visible=false;topMat.opacity=1}size()}}lastN=now;
+    const t=still?0:(now-t0)/1000;
+    const px=(window as any).__px||0;
     cam.position.x+=(px*90-cam.position.x)*.06;cam.lookAt(cam.position.x*.25,0,0);
     orbits.forEach((o,i)=>{(o.material as any).uniforms.uTime.value=t*(i?-1:1)});
     L.position.y=Ly+Math.sin(t*1.3)*10;L.rotation.y=-.42+Math.sin(t*.5)*.05;
