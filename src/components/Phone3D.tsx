@@ -99,7 +99,7 @@ export default function Phone3D({onHit,onDone,onFail}:{onHit:()=>void;onDone:()=
    if(!hold||!tap){onFail();return}
    hold.parent?.remove(hold);tap.parent?.remove(tap);
    for(const o of [hold,tap])o.traverse(m=>{const mm=m as T.Mesh;if(mm.isMesh){mm.frustumCulled=false;const mt=mm.material as T.MeshStandardMaterial;mt.roughness=Math.max(mt.roughness,.55);mt.metalness=Math.min(mt.metalness,.15);if(mt.map)mt.map.anisotropy=4}});
-   model.add(hold);tap.position.copy(TIP).negate();tapG.add(tap);
+   model.add(hold);tap.position.sub(TIP);tapG.add(tap);   // soma (não sobrescreve): o GLB compactado guarda parte da posição no próprio nó
    ready=true;setLoading(false);
   },undefined,()=>{if(!dead)onFail()});
 

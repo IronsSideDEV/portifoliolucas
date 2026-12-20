@@ -1,10 +1,2 @@
-COMO APLICAR
-Extraia este ZIP na RAIZ do projeto "portifolio-lucas" e aceite substituir os arquivos.
-As pastas ja estao na estrutura certa (src, public, e os arquivos index.html e vercel.json na raiz).
-
-DEPOIS (opcional, so pra limpar o repositorio): apague estes arquivos antigos, que nao sao mais usados
-  public/img/bg.jpg
-  public/img/f-atom.png  f-bun.png  f-js.png  f-py.png  f-react.png  f-supa.png  f-term.png  f-ts.png
-  public/img/ref-logo.png  ref-mail.jpg  ref-p4.png  ref-atom.png  ref-js.png  ref-py.png  ref-react.png  ref-supa.png  ref-term.png  ref-ts.png
-
-TESTAR: npm run dev      PUBLICAR: git add .  /  git commit -m "otimizacao + efeito cursores"  /  git push
+Extraia na RAIZ do projeto "portifolio-lucas" e aceite substituir.
+Arquivo alterado: src/components/Phone3D.tsx  (a mao 3D do celular voltou a tocar no ponto certo)
